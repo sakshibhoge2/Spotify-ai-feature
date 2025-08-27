@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify - Web Player</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .spotify-green {
+            background-color: #1db954;
+        }
+        
+        .spotify-green-hover:hover {
+            background-color: #1ed760;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1db954 0%, #1ed760 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #1db954 0%, #1ed760 100%);
+        }
+        
+        .speaking {
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .spotify-logo {
+            width: 32px;
+            height: 32px;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen">
+    <!-- Accessibility Notice -->
+    <div class="spotify-green text-white text-center text-2xl p-4 font-semibold py-2  ">
+        🎧 Accessibility Mode: Hover over any element to hear it read aloud
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-gray-900 border-b border-gray-800 px-6 py-4 position: fixed; h-25 ">
+        <div class="flex items-center justify-between max-w-8xl mx-auto m-2 ">
+            <div class="flex items-center space-x-8 ml-5 ">
+                <div class="flex space-x-3">
+                    <!-- Spotify Logo SVG -->
+                    <svg class="spotify-logo" viewBox="0 0 24 24" fill="#1db954">
+                        <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.42 1.56-.299.421-1.02.599-1.559.3z"/>
+                    </svg>
+                    <h1 class="text-3xl font-bold  text-white hover-speak" data-speak="Spotify - Music for everyone">
+                        Spotify
+                    </h1>
+                </div>
+            </div>
+              <div class="flex items-center space-x-8">
+                <div class="hidden md:flex justify-evenly space-x-9">
+                    <a href="#" class="hover:text-green-400 transition-colors text-3xl hover-speak" data-speak="Home">Home</a>
+                    <a href="#" class="hover:text-green-400 transition-colors text-3xl hover-speak" data-speak="Search">Search</a>
+                    <a href="#" class="hover:text-green-400 transition-colors text-3xl  hover-speak" data-speak="Your Library">Your Library</a>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div>
+                <a href="https://www.spotify.com/us/premium/" target="_blank" class="border border-gray-600 text-3xl text-white hover:border-white px-6 py-2 rounded-full transition-colors hover-speak" data-speak="Get Premium">
+                    Get Premium
+                </a></div>
+                <button id="signupBtn" class="spotify-green text-3xl spotify-green-hover px-6 py-2 rounded-full transition-colors hover-speak font-semibold" data-speak="Sign up free">
+                    Sign up free
+                </button>
+                <button id="loginBtn" class="border border-gray-600 text-3xl text-white hover:border-white px-6 py-2 rounded-full transition-colors hover-speak" data-speak="Log in">
+                    Log in
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-1/6  position: fixed; bg-black min-h-screen p-6 hidden md:block border-r border-gray-800">
+            <div class="space-y-6">
+                <div class="bg-[#282828] p-4 rounded-2xl justify-center m-2 items-center text-center">
+                    <h3 class="text-4xl font-bold  text-gray-400 uppercase tracking-wider mb-6 hover-speak" data-speak="Your Library">Your Library</h3>
+                    <ul class="space-y-2 ">
+                        <li><a href="#" class="flex  text-2xl items-center space-x-3 text-gray-300 hover:text-white transition-colors hover-speak" data-speak="Recently Played">
+                            <span>🕒</span><span>Recently Played</span>
+                        </a></li>
+                        <li><a href="#" class="flex  text-2xl items-center space-x-3 text-gray-300 hover:text-white transition-colors hover-speak" data-speak="Liked Songs">
+                            <span>💚</span><span>Liked Songs</span>
+                        </a></li>
+                        <li><a href="#" class="flex text-2xl items-center space-x-3 text-gray-300 hover:text-white transition-colors hover-speak" data-speak="Your Playlists">
+                            <span>📋</span><span>Your Playlists</span>
+                        </a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-4xl font-bold m-2 mb-1 bg-[#282828] rounded-2xl justify-center text-center p-4 text-gray-400 uppercase tracking-wider mb-3 hover-speak" data-speak="Made for you">Made For You</h3>
+                    <ul class="space-y-2 m-2 bg-[#282828] p-4 rounded-2xl text-2xl ">
+                        <li><a href="#" class=" text-gray-300 hover:text-white transition-colors hover-speak" data-speak="Discover Weekly">Discover Weekly</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors hover-speak" data-speak="Daily Mix">Daily Mix 1</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors hover-speak" data-speak="Release Radar">Release Radar</a></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-6 bg-gradient-to-b from-gray-900 to-black">
+            <!-- Hero Section -->
+            <section class="gradient-bg  rounded-2xl p-8 mb-8 hover-speak" data-speak="Listening is everything. Millions of songs and podcasts. No credit card needed.">
+                <div class="max-w-2xl ">
+                    <h2 class="text-5xl font-bold mb-4">Listening is everything</h2>
+                    <p class="text-xl text-green-100 mb-6">Millions of songs and podcasts. No credit card needed.</p>
+                    <button class="bg-black text-green-400 font-bold px-8 py-4 rounded-full hover:scale-105 transition-transform hover-speak text-lg" data-speak="Get Spotify Free">
+                        GET SPOTIFY FREE
+                    </button>
+                </div>
+            </section>
+
+            <!-- Featured Playlists -->
+            <section class="mb-8">
+                <h3 class="text-4xl font-bold mb-6 hover-speak" data-speak="Made for you">Made for you</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-10">
+                    <div class="bg-gray-800 rounded-lg p-4 card-hover cursor-pointer hover:bg-gray-700 transition-colors hover-speak" data-speak="Today's Top Hits - The most played songs right now">
+                        <div class="w-full h-40 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg mb-4 flex items-center justify-center text-4xl">
+                            🔥
+                        </div>
+                        <h4 class="font-semibold mb-2">Today's Top Hits</h4>
+                        <p class="text-gray-400 text-sm">The most played songs right now</p>
+                    </div>
+                    
+                    <div class=" bg-gray-800 rounded-lg p-4 card-hover cursor-pointer hover:bg-gray-700 transition-colors hover-speak" data-speak="RapCaviar - New music from Drake, Travis Scott and more">
+                        <div class="w-full h-40 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg mb-4 flex items-center justify-center text-4xl">
+                            🎤
+                        </div>
+                        <h4 class="font-semibold mb-2">RapCaviar</h4>
+                        <p class="text-gray-400 text-sm">New music from Drake, Travis Scott and more</p>
+                    </div>
+                    
+                    <div class="bg-gray-800 rounded-lg p-4 card-hover cursor-pointer hover:bg-gray-700 transition-colors hover-speak" data-speak="All Out 2010s - The biggest songs of the 2010s">
+                        <div class="w-full h-40 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg mb-4 flex items-center justify-center text-4xl">
+                            📻
+                        </div>
+                        <h4 class="font-semibold mb-2">All Out 2010s</h4>
+                        <p class="text-gray-400 text-sm">The biggest songs of the 2010s</p>
+                    </div>
+                    
+                    <div class="bg-gray-800 rounded-lg p-4 card-hover cursor-pointer hover:bg-gray-700 transition-colors hover-speak" data-speak="Rock Classics - Rock legends and epic songs">
+                        <div class="w-full h-40 bg-gradient-to-br from-red-600 to-orange-600 rounded-lg mb-4 flex items-center justify-center text-4xl">
+                            🎸
+                        </div>
+                        <h4 class="font-semibold mb-2">Rock Classics</h4>
+                        <p class="text-gray-400 text-sm">Rock legends and epic songs</p>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-4 card-hover cursor-pointer hover:bg-gray-700 transition-colors hover-speak" data-speak="All Out 2010s - The biggest songs of the 2010s">
+                        <div class="w-full h-40 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg mb-4 flex items-center justify-center text-4xl">
+                            📻
+                        </div>
+                        <h4 class="font-semibold mb-2">All Out 2010s</h4>
+                        <p class="text-gray-400 text-sm">The biggest songs of the 2010s</p>
+                    </div>
+                    
+                    <div class="bg-gray-800 rounded-lg p-4 card-hover cursor-pointer hover:bg-gray-700 transition-colors hover-speak" data-speak="Rock Classics - Rock legends and epic songs">
+                        <div class="w-full h-40 bg-gradient-to-br from-red-600 to-orange-600 rounded-lg mb-4 flex items-center justify-center text-4xl">
+                            🎸
+                        </div>
+                        <h4 class="font-semibold mb-2">Rock Classics</h4>
+                        <p class="text-gray-400 text-sm">Rock legends and epic songs</p>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-4 card-hover cursor-pointer hover:bg-gray-700 transition-colors hover-speak" data-speak="Today's Top Hits - The most played songs right now">
+                        <div class="w-full h-40 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg mb-4 flex items-center justify-center text-4xl">
+                            🔥
+                        </div>
+                        <h4 class="font-semibold mb-2">Today's Top Hits</h4>
+                        <p class="text-gray-400 text-sm">The most played songs right now</p>
+                    </div>
+                    
+                    <div class=" bg-gray-800 rounded-lg p-4 card-hover cursor-pointer hover:bg-gray-700 transition-colors hover-speak" data-speak="RapCaviar - New music from Drake, Travis Scott and more">
+                        <div class="w-full h-40 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg mb-4 flex items-center justify-center text-4xl">
+                            🎤
+                        </div>
+                        <h4 class="font-semibold mb-2">RapCaviar</h4>
+                        <p class="text-gray-400 text-sm">New music from Drake, Travis Scott and more</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recently Played -->
+            <section>
+                <h3 class="text-2xl font-bold mb-6 hover-speak" data-speak="Recently played">Recently played</h3>
+                <div class="space-y-2">
+                    <div class="flex items-center space-x-4 p-3 rounded-lg hover:bg-gray-800 transition-colors cursor-pointer hover-speak" data-speak="Blinding Lights by The Weeknd, 3 minutes 20 seconds">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded flex items-center justify-center">
+                            🌟
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-medium">Blinding Lights</h4>
+                            <p class="text-gray-400 text-sm">The Weeknd</p>
+                        </div>
+                        <span class="text-gray-400 text-sm">3:20</span>
+                        <button class="text-gray-400 hover:text-white hover-speak" data-speak="Play Blinding Lights">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4 p-3 rounded-lg hover:bg-gray-800 transition-colors cursor-pointer hover-speak" data-speak="Good 4 U by Olivia Rodrigo, 2 minutes 58 seconds">
+                        <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-red-500 rounded flex items-center justify-center">
+                            💜
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-medium">good 4 u</h4>
+                            <p class="text-gray-400 text-sm">Olivia Rodrigo</p>
+                        </div>
+                        <span class="text-gray-400 text-sm">2:58</span>
+                        <button class="text-gray-400 hover:text-white hover-speak" data-speak="Play good 4 u">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4 p-3 rounded-lg hover:bg-gray-800 transition-colors cursor-pointer hover-speak" data-speak="Stay by The Kid LAROI and Justin Bieber, 2 minutes 21 seconds">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-green-500 rounded flex items-center justify-center">
+                            ⭐
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-medium">Stay</h4>
+                            <p class="text-gray-400 text-sm">The Kid LAROI, Justin Bieber</p>
+                        </div>
+                        <span class="text-gray-400 text-sm">2:21</span>
+                        <button class="text-gray-400 hover:text-white hover-speak" data-speak="Play Stay">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Music Player -->
+    <footer class="bg-gray-900 border-t border-gray-800 p-4 fixed bottom-0 left-0 right-0">
+        <div class="flex items-center justify-between max-w-7xl mx-auto">
+            <!-- Currently Playing -->
+            <div class="flex items-center space-x-4 flex-1 hover-speak" data-speak="Now playing: Blinding Lights by The Weeknd">
+                <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded flex items-center justify-center">
+                    🌟
+                </div>
+                <div>
+                    <h4 class="font-medium text-sm">Blinding Lights</h4>
+                    <p class="text-gray-400 text-xs">The Weeknd</p>
+                </div>
+                <button class="text-gray-400 hover:text-green-400 hover-speak" data-speak="Save to your Liked Songs">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Player Controls -->
+            <div class="flex flex-col items-center space-y-2 flex-1">
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-400 hover:text-white hover-speak" data-speak="Enable shuffle">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+                        </svg>
+                    </button>
+                    <button class="text-gray-400 hover:text-white hover-speak" data-speak="Previous">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 20L9 12l10-8v16zM5 19V5"/>
+                        </svg>
+                    </button>
+                    <button class="bg-white text-black rounded-full w-8 h-8 flex items-center justify-center hover:scale-105 transition-transform hover-speak" data-speak="Pause" id="playPauseBtn">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 19h4V5H6v14zM14 5v14h4V5h-4z"/>
+                        </svg>
+                    </button>
+                    <button class="text-gray-400 hover:text-white hover-speak" data-speak="Next">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M5 4l10 8-10 8V4zM19 5v14"/>
+                        </svg>
+                    </button>
+                    <button class="text-gray-400 hover:text-white hover-speak" data-speak="Enable repeat">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="flex items-center space-x-2 w-full max-w-md">
+                    <span class="text-xs text-gray-400">1:23</span>
+                    <div class="flex-1 bg-gray-600 rounded-full h-1 cursor-pointer">
+                        <div class="progress-bar h-1 rounded-full w-1/3"></div>
+                    </div>
+                    <span class="text-xs text-gray-400">3:20</span>
+                </div>
+            </div>
+
+            <!-- Volume -->
+            <div class="flex items-center space-x-2 flex-1 justify-end">
+                <button class="text-gray-400 hover:text-white hover-speak" data-speak="Mute">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11 5L6 9H2v6h4l5 4V5zM19.07 4.93l-1.41 1.41A8.96 8.96 0 0 1 20 12a8.96 8.96 0 0 1-2.34 5.66l1.41 1.41A10.96 10.96 0 0 0 22 12a10.96 10.96 0 0 0-2.93-7.07zM15.54 8.46l-1.41 1.41A2.96 2.96 0 0 1 15 12a2.96 2.96 0 0 1-.87 2.13l1.41 1.41A4.96 4.96 0 0 0 17 12a4.96 4.96 0 0 0-1.46-3.54z"/>
+                    </svg>
+                </button>
+                <div class="w-24 bg-gray-600 rounded-full h-1 cursor-pointer">
+                    <div class="bg-white h-1 rounded-full w-3/4"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-900 rounded-lg p-8 w-full max-w-md mx-4">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold hover-speak" data-speak="Log in to Spotify">Log in to Spotify</h2>
+                <button id="closeLogin" class="text-gray-400 hover:text-white hover-speak" data-speak="Close login form">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <form class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2 hover-speak" data-speak="Email or username">Email or username</label>
+                    <input type="text" class="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-green-400 focus:outline-none text-white hover-speak" placeholder="Email or username" data-speak="Enter your email or username">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2 hover-speak" data-speak="Password">Password</label>
+                    <input type="password" class="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-green-400 focus:outline-none text-white hover-speak" placeholder="Password" data-speak="Enter your password">
+                </div>
+                
+                <div class="flex items-center">
+                    <input type="checkbox" id="remember" class="mr-2">
+                    <label for="remember" class="text-sm text-gray-300 hover-speak" data-speak="Remember me">Remember me</label>
+                </div>
+                
+                <button type="submit" class="w-full spotify-green spotify-green-hover py-3 rounded-full font-semibold transition-colors hover-speak" data-speak="Log in to your account">
+                    LOG IN
+                </button>
+                
+                <div class="text-center">
+                    <a href="#" class="text-green-400 hover:underline text-sm hover-speak" data-speak="Forgot your password?">Forgot your password?</a>
+                </div>
+                
+                <hr class="border-gray-600">
+                
+                <div class="text-center">
+                    <p class="text-gray-400 text-sm mb-4">Don't have an account?</p>
+                    <button type="button" id="switchToSignup" class="text-green-400 hover:underline font-semibold hover-speak" data-speak="Sign up for Spotify">
+                        SIGN UP FOR SPOTIFY
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-900 rounded-lg p-8 w-full max-w-md mx-4 max-h-screen overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold hover-speak" data-speak="Sign up for free to start listening">Sign up for free to start listening.</h2>
+                <button id="closeSignup" class="text-gray-400 hover:text-white hover-speak" data-speak="Close signup form">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <form class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2 hover-speak" data-speak="Email address">Email address</label>
+                    <input type="email" class="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-green-400 focus:outline-none text-white hover-speak" placeholder="Enter your email" data-speak="Enter your email address">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2 hover-speak" data-speak="Confirm email address">Confirm email address</label>
+                    <input type="email" class="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-green-400 focus:outline-none text-white hover-speak" placeholder="Enter your email again" data-speak="Confirm your email address">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2 hover-speak" data-speak="Password">Password</label>
+                    <input type="password" class="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-green-400 focus:outline-none text-white hover-speak" placeholder="Create a password" data-speak="Create a password">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2 hover-speak" data-speak="What should we call you?">What should we call you?</label>
+                    <input type="text" class="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-green-400 focus:outline-none text-white hover-speak" placeholder="Enter a profile name" data-speak="Enter your profile name">
+                    <p class="text-xs text-gray-400 mt-1">This appears on your profile.</p>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2 hover-speak" data-speak="Date of birth">Date of birth</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <input type="number" placeholder="DD" class="px-3 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-green-400 focus:outline-none text-white hover-speak" data-speak="Day">
+                        <select class="px-3 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-green-400 focus:outline-none text-white hover-speak" data-speak="Month">
+                            <option>Month</option>
+                            <option>January</option>
+                            <option>February</option>
+                            <option>March</option>
+                            <option>April</option>
+                            <option>May</option>
+                            <option>June</option>
+                            <option>July</option>
+                            <option>August</option>
+                            <option>September</option>
+                            <option>October</option>
+                            <option>November</option>
+                            <option>December</option>
+                        </select>
+                        <input type="number" placeholder="YYYY" class="px-3 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-green-400 focus:outline-none text-white hover-speak" data-speak="Year">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2 hover-speak" data-speak="Gender">Gender</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="gender" value="male" class="mr-2">
+                            <span class="text-sm hover-speak" data-speak="Male">Male</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="gender" value="female" class="mr-2">
+                            <span class="text-sm hover-speak" data-speak="Female">Female</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="gender" value="non-binary" class="mr-2">
+                            <span class="text-sm hover-speak" data-speak="Non-binary">Non-binary</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="gender" value="other" class="mr-2">
+                            <span class="text-sm hover-speak" data-speak="Something else">Something else</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="gender" value="prefer-not-to-say" class="mr-2">
+                            <span class="text-sm hover-speak" data-speak="Prefer not to say">Prefer not to say</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="space-y-3">
+                    <label class="flex items-start">
+                        <input type="checkbox" class="mr-3 mt-1">
+                        <span class="text-xs text-gray-300 hover-speak" data-speak="I would prefer not to receive marketing messages from Spotify">I would prefer not to receive marketing messages from Spotify</span>
+                    </label>
+                    
+                    <label class="flex items-start">
+                        <input type="checkbox" class="mr-3 mt-1">
+                        <span class="text-xs text-gray-300 hover-speak" data-speak="Share my registration data with Spotify's content providers for marketing purposes">Share my registration data with Spotify's content providers for marketing purposes.</span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="w-full spotify-green spotify-green-hover py-3 rounded-full font-semibold transition-colors hover-speak" data-speak="Sign up">
+                    Sign up
+                </button>
+                
+                <div class="text-center">
+                    <p class="text-gray-400 text-sm mb-4">Have an account?</p>
+                    <button type="button" id="switchToLogin" class="text-green-400 hover:underline font-semibold hover-speak" data-speak="Log in here">
+                        LOG IN HERE
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Text-to-Speech Accessibility Feature
+        let currentSpeech = null;
+        
+        function speakText(text) {
+            // Cancel any ongoing speech
+            if (currentSpeech) {
+                speechSynthesis.cancel();
+            }
+            
+            // Create new speech
+            currentSpeech = new SpeechSynthesisUtterance(text);
+            currentSpeech.rate = 0.8;
+            currentSpeech.pitch = 1;
+            currentSpeech.volume = 0.7;
+            
+            speechSynthesis.speak(currentSpeech);
+        }
+        
+        // Add hover listeners to all elements with hover-speak class
+        document.querySelectorAll('.hover-speak').forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                const textToSpeak = this.getAttribute('data-speak') || this.textContent.trim();
+                if (textToSpeak) {
+                    // Add visual feedback
+                    this.classList.add('speaking');
+                    speakText(textToSpeak);
+                }
+            });
+            
+            element.addEventListener('mouseleave', function() {
+                this.classList.remove('speaking');
+            });
+        });
+        
+        // Stop speech when clicking anywhere
+        document.addEventListener('click', function() {
+            if (currentSpeech) {
+                speechSynthesis.cancel();
+                document.querySelectorAll('.speaking').forEach(el => {
+                    el.classList.remove('speaking');
+                });
+            }
+        });
+        
+        // Playlist click handlers
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.addEventListener('click', function() {
+                const playlistName = this.querySelector('h4').textContent;
+                alert(`Opening ${playlistName} playlist!`);
+            });
+        });
+        
+        // Song play buttons
+        document.querySelectorAll('button svg').forEach(button => {
+            if (button.closest('button').getAttribute('data-speak')?.includes('Play')) {
+                button.closest('button').addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const songName = this.closest('.flex').querySelector('h4').textContent;
+                    alert(`Playing ${songName}!`);
+                });
+            }
+        });
+        
+        // Player controls
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        let isPlaying = false;
+        
+        playPauseBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                this.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+                this.setAttribute('data-speak', 'Play');
+                isPlaying = false;
+            } else {
+                this.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zM14 5v14h4V5h-4z"/></svg>';
+                this.setAttribute('data-speak', 'Pause');
+                isPlaying = true;
+            }
+        });
+        
+        // Modal functionality
+        const loginModal = document.getElementById('loginModal');
+        const signupModal = document.getElementById('signupModal');
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const closeLogin = document.getElementById('closeLogin');
+        const closeSignup = document.getElementById('closeSignup');
+        const switchToSignup = document.getElementById('switchToSignup');
+        const switchToLogin = document.getElementById('switchToLogin');
+        
+        // Open modals
+        loginBtn.addEventListener('click', function() {
+            loginModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        signupBtn.addEventListener('click', function() {
+            signupModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        // Close modals
+        closeLogin.addEventListener('click', function() {
+            loginModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+        
+        closeSignup.addEventListener('click', function() {
+            signupModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Switch between modals
+        switchToSignup.addEventListener('click', function() {
+            loginModal.classList.add('hidden');
+            signupModal.classList.remove('hidden');
+        });
+        
+        switchToLogin.addEventListener('click', function() {
+            signupModal.classList.add('hidden');
+            loginModal.classList.remove('hidden');
+        });
+        
+        // Close modals when clicking outside
+        loginModal.addEventListener('click', function(e) {
+            if (e.target === loginModal) {
+                loginModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        signupModal.addEventListener('click', function(e) {
+            if (e.target === signupModal) {
+                signupModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Form submissions
+        document.querySelector('#loginModal form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Login functionality would be implemented here!');
+        });
+        
+        document.querySelector('#signupModal form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Signup functionality would be implemented here!');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97512e24727b0ed9',t:'MTc1NjE4ODc3NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
